@@ -1,0 +1,549 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .wrap {
+    font-family: 'Barlow', sans-serif;
+    background: var(--color-background-tertiary);
+    padding: 24px 16px;
+    min-height: 400px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .header h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin-bottom: 4px;
+  }
+  .header p {
+    font-size: 13px;
+    color: var(--color-text-tertiary);
+  }
+
+  .nav-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 0 0 12px;
+    margin-bottom: 20px;
+    scrollbar-width: none;
+  }
+  .nav-strip::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    background: var(--color-background-secondary);
+    color: var(--color-text-secondary);
+    border-color: var(--color-border-tertiary);
+  }
+  .nav-btn.active {
+    background: #1A472A;
+    color: #FFD700;
+    border-color: #FFD700;
+  }
+
+  .story-canvas {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+    aspect-ratio: 9/16;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+
+  .story-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ABERTURA */
+  .story-abertura {
+    background: #0A1628;
+  }
+  .story-abertura .bg-lines {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,215,0,0.03) 40px,
+      rgba(255,215,0,0.03) 41px
+    );
+  }
+  .story-abertura .top-bar {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #009C3B 0%, #FFD700 50%, #009C3B 100%);
+  }
+  .story-abertura .corner-number {
+    position: absolute;
+    top: 20px; right: 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(255,215,0,0.05);
+    line-height: 1;
+  }
+  .story-abertura .badge {
+    position: absolute;
+    top: 24px; left: 24px;
+    background: #009C3B;
+    color: #FFD700;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .story-abertura .main-content {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 0 28px 48px;
+  }
+  .story-abertura .flag-line {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .flag-rect { width: 32px; height: 3px; }
+  .flag-rect.green { background: #009C3B; }
+  .flag-rect.yellow { background: #FFD700; width: 24px; }
+  .flag-rect.blue { background: #002776; width: 16px; }
+
+  .story-abertura .eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #009C3B;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .story-abertura .title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .story-abertura .title span { color: #FFD700; }
+  .story-abertura .subtitle {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.4;
+    margin-bottom: 24px;
+  }
+  .story-abertura .cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #FFD700;
+    color: #0A1628;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 10px 18px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .story-abertura .logo-area {
+    position: absolute;
+    top: 60px; left: 24px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+  }
+
+  /* STORY JOGADOR */
+  .story-jogador {
+    position: relative;
+  }
+  .sj-bg {
+    position: absolute; inset: 0;
+  }
+  .sj-top-bar {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .sj-number {
+    position: absolute;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+  }
+  .sj-photo-area {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sj-silhouette {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    color: rgba(255,255,255,0.9);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+  .sj-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+  }
+  .sj-curso-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .sj-curso-nome {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .sj-jogador-nome {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .sj-frase {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-top: 8px;
+    font-style: italic;
+  }
+  .sj-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-top: 10px;
+  }
+  .sj-detail-line {
+    width: 32px;
+    height: 2px;
+    margin-bottom: 12px;
+  }
+
+  /* STORY FINAL */
+  .story-final {
+    background: #FFD700;
+  }
+  .story-final .top-bar {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 4px;
+    background: #0A1628;
+  }
+  .story-final .bg-texture {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 30px,
+      rgba(0,0,0,0.04) 30px,
+      rgba(0,0,0,0.04) 31px
+    );
+  }
+  .story-final .main-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 32px;
+    text-align: center;
+  }
+  .story-final .big-q {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 90px;
+    font-weight: 900;
+    color: rgba(0,0,0,0.07);
+    line-height: 1;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+  }
+  .story-final .eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: rgba(0,0,0,0.4);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .story-final .title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1;
+    color: #0A1628;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .story-final .divider {
+    width: 40px; height: 3px;
+    background: #0A1628;
+    margin: 0 auto 24px;
+  }
+  .story-final .cta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+  .story-final .cta-item {
+    background: #0A1628;
+    color: #FFD700;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 12px 16px;
+    border-radius: 6px;
+    text-transform: uppercase;
+  }
+  .story-final .logo-bottom {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgba(0,0,0,0.35);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .nav-arrows {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .arrow-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border-secondary);
+    background: var(--color-background-primary);
+    color: var(--color-text-primary);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .arrow-btn:hover { background: var(--color-background-secondary); }
+  .story-counter {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    min-width: 60px;
+    text-align: center;
+  }
+</style>
+
+<div class="wrap">
+  <h2 class="sr-only">Stories para Instagram da Fatec: Se cada curso fosse um jogador da Seleção Brasileira</h2>
+
+  <div class="header">
+    <h2>Fatec Ivaiporã · Stories</h2>
+    <p>Clique nas tabs para navegar entre os stories</p>
+  </div>
+
+  <div class="nav-strip" id="navStrip"></div>
+
+  <div class="story-canvas" id="storyCanvas"></div>
+
+  <div class="nav-arrows">
+    <button class="arrow-btn" id="prevBtn" onclick="navigate(-1)">&#8592;</button>
+    <span class="story-counter" id="storyCounter">1 / 18</span>
+    <button class="arrow-btn" id="nextBtn" onclick="navigate(1)">&#8594;</button>
+  </div>
+</div>
+
+<script>
+const stories = [
+  { type: 'abertura' },
+  { type: 'jogador', emoji: '🩺', curso: 'Medicina', jogador: 'Alisson', numero: '1', frase: 'Quando a situação fica crítica, todo mundo confia nele.', bgDark: true, accent: '#009C3B', secondary: '#FFD700', initials: 'AL' },
+  { type: 'jogador', emoji: '🐾', curso: 'Med. Veterinária', jogador: 'Matheus Cunha', numero: '9', frase: 'Versátil, carismático e querido por todo mundo.', bgDark: false, accent: '#002776', secondary: '#FFD700', initials: 'MC' },
+  { type: 'jogador', emoji: '🧬', curso: 'Biomedicina', jogador: 'Gabriel Magalhães', numero: '4', frase: 'Discreto, técnico e extremamente preciso.', bgDark: true, accent: '#1A472A', secondary: '#C8A84B', initials: 'GM' },
+  { type: 'jogador', emoji: '💉', curso: 'Enfermagem', jogador: 'Danilo', numero: '13', frase: 'Está sempre onde o time precisa.', bgDark: false, accent: '#003087', secondary: '#FFD700', initials: 'DA' },
+  { type: 'jogador', emoji: '🦵', curso: 'Fisioterapia', jogador: 'Neymar', numero: '10', frase: 'Nem precisamos explicar essa.', bgDark: true, accent: '#0A1628', secondary: '#FFD700', initials: 'NR' },
+  { type: 'jogador', emoji: '🧠', curso: 'Psicologia', jogador: 'Marquinhos', numero: '5', frase: 'Mantém o equilíbrio emocional do time.', bgDark: true, accent: '#2D1B4E', secondary: '#9C6FD0', initials: 'MQ' },
+  { type: 'jogador', emoji: '💰', curso: 'Ciências Contábeis', jogador: 'Casemiro', numero: '5', frase: 'Organização, responsabilidade e controle.', bgDark: true, accent: '#1C1C1C', secondary: '#C8A84B', initials: 'CM' },
+  { type: 'jogador', emoji: '⚖️', curso: 'Direito', jogador: 'Raphinha', numero: '17', frase: 'Sempre pronto para defender seu ponto de vista.', bgDark: false, accent: '#6B0F0F', secondary: '#E8C547', initials: 'RP' },
+  { type: 'jogador', emoji: '🌾', curso: 'Agronegócio', jogador: 'Bruno Guimarães', numero: '14', frase: 'Faz a engrenagem funcionar.', bgDark: false, accent: '#1A3D1A', secondary: '#8BC34A', initials: 'BG' },
+  { type: 'jogador', emoji: '🤝', curso: 'Gestão Comercial', jogador: 'Vinícius Júnior', numero: '7', frase: 'Conquista qualquer ambiente.', bgDark: true, accent: '#0A1628', secondary: '#FFD700', initials: 'VJ' },
+  { type: 'jogador', emoji: '👥', curso: 'Recursos Humanos', jogador: 'Lucas Paquetá', numero: '10', frase: 'Conecta pessoas e fortalece equipes.', bgDark: false, accent: '#003087', secondary: '#4FC3F7', initials: 'LP' },
+  { type: 'jogador', emoji: '📈', curso: 'Gestão Financeira', jogador: 'Fabinho', numero: '3', frase: 'Controle, equilíbrio e decisões inteligentes.', bgDark: true, accent: '#1A1A2E', secondary: '#C8A84B', initials: 'FB' },
+  { type: 'jogador', emoji: '🌱', curso: 'Agronomia', jogador: 'Douglas Santos', numero: '6', frase: 'Pé no chão e consistente.', bgDark: false, accent: '#2E5C1A', secondary: '#A5D65F', initials: 'DS' },
+  { type: 'jogador', emoji: '🏛️', curso: 'Arquitetura', jogador: 'Rodrygo', numero: '11', frase: 'Criativo e vê soluções onde ninguém enxerga.', bgDark: true, accent: '#0D1B2A', secondary: '#D4AF37', initials: 'RD' },
+  { type: 'jogador', emoji: '🍎', curso: 'Pedagogia', jogador: 'Endrick', numero: '9', frase: 'Representa formação, desenvolvimento e futuro.', bgDark: false, accent: '#7B1FA2', secondary: '#CE93D8', initials: 'EN' },
+  { type: 'jogador', emoji: '⚙️', curso: 'Engenharia', jogador: 'Éder Militão', numero: '3', frase: 'Estrutura, resistência e segurança.', bgDark: true, accent: '#1A1A1A', secondary: '#C0C0C0', initials: 'EM' },
+  { type: 'final' }
+];
+
+let current = 0;
+
+function renderAbertura() {
+  return `<div class="story-inner story-abertura">
+    <div class="bg-lines"></div>
+    <div class="top-bar"></div>
+    <div class="corner-number">10</div>
+    <div style="position:absolute;top:20px;left:24px;display:flex;flex-direction:column;gap:3px;">
+      <div style="width:36px;height:3px;background:#009C3B;border-radius:1px;"></div>
+      <div style="width:28px;height:3px;background:#FFD700;border-radius:1px;"></div>
+      <div style="width:20px;height:3px;background:#002776;border-radius:1px;"></div>
+    </div>
+    <div class="logo-area" style="top:60px">FATEC · IVAIPORÃ</div>
+    <div class="main-content">
+      <div class="eyebrow" style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:#009C3B;text-transform:uppercase;margin-bottom:10px;">Copa do Mundo · Especial</div>
+      <div class="title" style="font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;line-height:1;color:#fff;text-transform:uppercase;margin-bottom:6px;">
+        SE CADA CURSO DA <span style="color:#FFD700;">FATEC</span><br>FOSSE UM JOGADOR
+      </div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:900;line-height:1;color:#009C3B;text-transform:uppercase;margin-bottom:16px;">
+        DA SELEÇÃO 🇧🇷
+      </div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.55);line-height:1.5;margin-bottom:28px;">
+        Será que acertamos<br>o seu curso?
+      </div>
+      <div style="display:inline-flex;align-items:center;gap:8px;background:#FFD700;color:#0A1628;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;padding:10px 18px;border-radius:4px;text-transform:uppercase;">
+        ▶ Ver convocação
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderJogador(s) {
+  const bg = s.bgDark ? s.accent : '#F5F5F0';
+  const textColor = s.bgDark ? '#FFFFFF' : '#0A1628';
+  const textMuted = s.bgDark ? 'rgba(255,255,255,0.55)' : 'rgba(10,22,40,0.55)';
+  const circleSize = 140;
+  return `<div class="story-inner story-jogador" style="background:${bg};">
+    <div class="sj-bg" style="background:repeating-linear-gradient(-45deg,transparent,transparent 50px,rgba(${s.bgDark?'255,255,255':'0,0,0'},0.02) 50px,rgba(${s.bgDark?'255,255,255':'0,0,0'},0.02) 51px);"></div>
+    <div class="sj-top-bar" style="background:linear-gradient(90deg,${s.accent},${s.secondary},${s.accent});"></div>
+    <div class="sj-number" style="top:8px;right:12px;font-size:110px;color:rgba(${s.bgDark?'255,255,255':'0,0,0'},0.05);line-height:1;">${s.numero}</div>
+    <div style="position:absolute;top:20px;left:20px;">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;color:${s.secondary};text-transform:uppercase;margin-bottom:2px;">Fatec · Ivaiporã</div>
+      <div style="width:24px;height:2px;background:${s.secondary};"></div>
+    </div>
+    <div style="position:absolute;top:55px;left:50%;transform:translateX(-50%);width:${circleSize}px;height:${circleSize}px;border-radius:50%;background:${s.secondary};display:flex;align-items:center;justify-content:center;border:3px solid ${s.bgDark?'rgba(255,255,255,0.1)':'rgba(0,0,0,0.08)'};">
+      <span style="font-family:'Barlow Condensed',sans-serif;font-size:46px;font-weight:900;color:${bg};letter-spacing:2px;">${s.initials}</span>
+    </div>
+    <div style="position:absolute;top:55px;left:50%;transform:translateX(-50%);width:${circleSize}px;height:${circleSize}px;border-radius:50%;border:1px solid ${s.secondary};opacity:0.3;"></div>
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:20px 24px 28px;">
+      <div style="width:28px;height:2px;background:${s.secondary};margin-bottom:12px;"></div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:${s.secondary};text-transform:uppercase;margin-bottom:4px;">${s.emoji} ${s.curso}</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;line-height:1;color:${textColor};text-transform:uppercase;margin-bottom:6px;">${s.jogador}</div>
+      <div style="font-size:13px;color:${textMuted};line-height:1.5;font-style:italic;border-left:2px solid ${s.secondary};padding-left:10px;margin-top:8px;">"${s.frase}"</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;color:${textMuted};text-transform:uppercase;margin-top:14px;">FATEC · IVAIPORÃ</div>
+    </div>
+  </div>`;
+}
+
+function renderFinal() {
+  return `<div class="story-inner story-final">
+    <div class="top-bar"></div>
+    <div class="bg-texture"></div>
+    <div class="big-q">?</div>
+    <div class="main-content">
+      <div class="eyebrow">Resposta rápida</div>
+      <div class="title">E aí,<br>concorda<br>com essa<br>convocação?</div>
+      <div class="divider"></div>
+      <div class="cta-list">
+        <div class="cta-item">Qual curso você trocaria?</div>
+        <div class="cta-item">Marque um amigo do seu curso</div>
+        <div class="cta-item">Compartilhe com sua turma</div>
+      </div>
+    </div>
+    <div class="logo-bottom">FATEC · IVAIPORÃ</div>
+  </div>`;
+}
+
+function getLabel(s, i) {
+  if (s.type === 'abertura') return '🇧🇷 Abertura';
+  if (s.type === 'final') return '🏆 Final';
+  return `${s.emoji} ${s.curso}`;
+}
+
+function renderStory(idx) {
+  const s = stories[idx];
+  if (s.type === 'abertura') return renderAbertura();
+  if (s.type === 'final') return renderFinal();
+  return renderJogador(s);
+}
+
+function setActive(idx) {
+  current = idx;
+  document.getElementById('storyCanvas').innerHTML = renderStory(idx);
+  document.getElementById('storyCounter').textContent = `${idx+1} / ${stories.length}`;
+  document.querySelectorAll('.nav-btn').forEach((b,i) => b.classList.toggle('active', i===idx));
+  const strip = document.getElementById('navStrip');
+  const btn = strip.children[idx];
+  if (btn) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+
+function navigate(dir) {
+  const next = (current + dir + stories.length) % stories.length;
+  setActive(next);
+}
+
+const strip = document.getElementById('navStrip');
+stories.forEach((s,i) => {
+  const btn = document.createElement('button');
+  btn.className = 'nav-btn' + (i===0 ? ' active' : '');
+  btn.textContent = getLabel(s,i);
+  btn.onclick = () => setActive(i);
+  strip.appendChild(btn);
+});
+
+setActive(0);
+</script>
